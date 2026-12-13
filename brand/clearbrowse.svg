@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>ClearBrowse 淨覽</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#154968"/>
+      <stop offset="1" stop-color="#081936"/>
+    </linearGradient>
+    <linearGradient id="arc" x1=".65" y1="0" x2=".35" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".48" stop-color="#d9fff9"/>
+      <stop offset="1" stop-color="#27b4cc"/>
+    </linearGradient>
+    <linearGradient id="wave" x1=".1" y1="1" x2=".94" y2=".3">
+      <stop stop-color="#04aec8"/>
+      <stop offset=".54" stop-color="#21dfbe"/>
+      <stop offset="1" stop-color="#85ffcd"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="32" fill="url(#tile)"/>
+  <path fill="url(#arc)" d="M82 23C76 20 70 18 63 18C38 18 18 38 18 63C18 86 39 102 63 102L62 88.6C50 88.6 41 77 41 63C41 49 53 39 68 41Z"/>
+  <path fill="url(#wave)" d="M18 63C27 91 72 98 108 74C103 95 85 110 63 110C38 110 18 90 18 63Z"/>
+  <path fill="#72ffdb" d="M90 32Q92 26 94 32C97 45 100 48 112 51Q118 53 112 55C100 58 97 61 94 74Q92 80 90 74C87 61 84 58 72 55Q66 53 72 51C84 48 87 45 90 32Z"/>
+</svg>

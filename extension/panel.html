@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClearBrowse 淨覽</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+<header>
+  <img src="32.png" srcset="40.png 1.25x, 48.png 1.5x, 64.png 2x, 128.png 4x" alt="" width="32" height="32">
+  <strong>ClearBrowse <span>淨覽</span></strong>
+  <button id="manage" class="soft" disabled><svg><use href="symbols.svg#list"/></svg><span>網站清單</span></button>
+</header>
+
+<main aria-busy="true">
+  <div id="loading" role="status">正在讀取防護設定…</div>
+  <section id="home" hidden>
+    <div class="hero">
+      <div id="status"></div>
+      <h1 id="host"></h1>
+      <div class="layer-info"><svg><use href="symbols.svg#layers"/></svg><span id="layers"></span></div>
+      <svg class="shield" viewBox="0 0 112 112" aria-hidden="true">
+        <defs>
+          <linearGradient id="rim" x2=".32" y2="1">
+            <stop stop-color="#f1ffff"/><stop offset=".48" stop-color="#6ffbea"/><stop offset="1" stop-color="#1bb6c8"/>
+          </linearGradient>
+          <linearGradient id="glass" x1=".15" y1=".05" x2=".74" y2=".98">
+            <stop stop-color="#78ffdf"/><stop offset=".46" stop-color="#15c7bd"/><stop offset="1" stop-color="#04778e"/>
+          </linearGradient>
+          <path id="star" d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9"/>
+        </defs>
+        <path d="M55 11Q56 10 58 11Q74 21 89 24Q93 25 93 29V50Q93 82 59 100Q56 102 53 100Q19 82 19 50V29Q19 25 23 24Q38 21 55 11Z" fill="url(#rim)" stroke="#a2fff0" stroke-width="1.2"/>
+        <path d="M56 16Q74 26 88 28V50Q88 78 56 96Q24 78 24 50V28Q38 26 56 16Z" fill="url(#glass)" stroke="#167f94" stroke-opacity=".5"/>
+        <path d="M56 16Q38 26 24 28V50Q24 78 56 96Z" fill="white" opacity=".13"/>
+        <path d="M56 16Q74 26 88 28Q49 37 26 63Q24 56 24 50V28Q38 26 56 16Z" fill="white" opacity=".16"/>
+        <g stroke="white" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="6">
+          <path class="tick" d="M40 53L51 64L73 41"/>
+          <path class="dash" d="M42 53H70"/>
+          <path class="warn" d="M56 38V55M56 66V67"/>
+          <g class="clock" stroke-width="4">
+            <circle cx="56" cy="53" r="17"/>
+            <path d="M56 42V53L63 58"/>
+          </g>
+        </g>
+        <use href="#star" x="94" y="14" fill="#a9fff0"/>
+        <use href="#star" transform="translate(12 74) scale(.69)" fill="#f2fffe"/>
+        <use href="#star" transform="translate(102 59) scale(.48)" fill="#7dffe3"/>
+      </svg>
+    </div>
+
+    <h2>本站防護</h2>
+    <div class="controls">
+      <button id="siteAds" role="switch" aria-checked="false" aria-labelledby="adTitle" aria-describedby="adHint">
+        <span class="icon"><svg><use href="symbols.svg#ad"/></svg></span>
+        <span class="copy"><b id="adTitle">攔截頁面廣告</b><small id="adHint"></small></span>
+        <span class="switch"></span>
+      </button>
+      <button id="toggle" role="switch" aria-checked="false" aria-labelledby="popupTitle" aria-describedby="popupHint">
+        <span class="icon blue"><svg><use href="symbols.svg#popup"/></svg></span>
+        <span class="copy"><b id="popupTitle">攔截彈出視窗</b><small id="popupHint"></small></span>
+        <span class="switch"></span>
+      </button>
+      <button id="lock" role="switch" aria-checked="false" aria-labelledby="lockTitle" aria-describedby="lockHint">
+        <span class="icon violet"><svg><use href="symbols.svg#lock"/></svg></span>
+        <span class="copy"><b id="lockTitle">鎖定新分頁</b><small id="lockHint"></small></span>
+        <span class="switch"></span>
+      </button>
+    </div>
+
+    <button id="settings" class="nav">
+      <svg><use href="symbols.svg#settings"/></svg>全域設定
+      <small id="summary"></small><svg><use href="symbols.svg#next"/></svg>
+    </button>
+  </section>
+
+  <section id="global" hidden>
+    <h1>全域設定</h1>
+    <p id="unsupported" hidden>請開啟一般網頁以調整本站防護。</p>
+    <button id="ads" role="switch" aria-checked="false" aria-labelledby="allTitle" aria-describedby="allHint">
+      <span class="icon"><svg><use href="symbols.svg#ad"/></svg></span>
+      <span class="copy"><b id="allTitle">全域廣告攔截</b><small id="allHint"></small></span>
+      <span class="switch"></span>
+    </button>
+    <h2 id="modeTitle">預設彈窗模式</h2>
+    <div class="choices" role="group" aria-labelledby="modeTitle">
+      <button data-mode="basic"><span class="copy"><b>標準</b><small>使用瀏覽器內建攔截，保留點擊開窗。</small></span></button>
+      <button data-mode="guard"><span class="copy"><b>加強</b><em>推薦</em><small>攔截程式彈窗與遮罩，保留一般連結。</small></span></button>
+      <button data-mode="strict"><span class="copy"><b>嚴格</b><small>連結和表單也不能另開分頁，可能影響登入或付款。</small></span></button>
+    </div>
+    <p>放行彈窗或鎖定新分頁的網站，優先使用本站設定。</p>
+    <small id="version"></small>
+  </section>
+
+  <section id="lists" hidden>
+    <h1>網站清單</h1>
+    <div class="filters" role="group" aria-label="網站清單分類">
+      <button data-list="hosts">放行彈窗<span></span></button>
+      <button data-list="adExceptions">放行廣告<span></span></button>
+      <button data-list="locks">鎖定分頁<span></span></button>
+    </div>
+    <form>
+      <input type="text" aria-label="網域或網址" placeholder="輸入網域或貼上網址" required maxlength="2048" spellcheck="false" autocomplete="off" aria-describedby="listHint">
+      <button type="submit">新增</button>
+    </form>
+    <p id="listHint"></p>
+    <ul></ul>
+    <div id="empty">
+      <svg><use href="symbols.svg#list"/></svg>
+      <b></b><small>只比對完整網域，不含其他子網域。</small>
+    </div>
+  </section>
+</main>
+
+<div class="notice" hidden>
+  <svg><use href="symbols.svg#info"/></svg>
+  <span id="notice" role="status"></span>
+  <button id="reload" hidden><svg><use href="symbols.svg#refresh"/></svg>重新載入</button>
+  <button id="retry" hidden>重試</button>
+</div>
+</body>
+</html>

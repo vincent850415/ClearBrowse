@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "regexFilter": "^https?://[^/?]+/([^?]*/)?(ads|adserver|adverts|advertisements|ad-banners|pagead|gampad)/",
+      "resourceTypes": ["script", "image", "sub_frame", "media", "object"]
+    }
+  },
+  {
+    "id": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "regexFilter": "^https?://[^/?]+/([^?]*/)?(adsbygoogle|ads|adserver|advertising|prebid|adservice)([.-]min)?\\.js([?#]|$)",
+      "resourceTypes": ["script"]
+    }
+  },
+  {
+    "id": 3,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": ["doubleclick.net", "googlesyndication.com", "ads.yahoo.com", "adservice.google.com", "ad2iction.com", "adbert.com.tw", "ad.hinet.net", "ucfunnel.com", "trc.taboola.com", "cdn.taboola.com", "widgets.outbrain.com"],
+      "domainType": "thirdParty",
+      "excludedResourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 4,
+    "action": { "type": "block" },
+    "condition": {
+      "initiatorDomains": ["supjav.com", "supremejav.com", "evsishere.xyz"],
+      "requestDomains": ["ultrasrvio.com"],
+      "resourceTypes": ["script", "sub_frame", "xmlhttprequest"]
+    }
+  }
+]

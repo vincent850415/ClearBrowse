@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<title>ClearBrowse 淨覽 頁面廣告測試</title>
+<style>
+body{font:17px/1.7 system-ui;max-width:660px;margin:8vh auto;padding:20px;color:#14354b}
+div,aside,output{display:block;padding:14px;background:#ffe6c5;margin:12px 0}
+output{background:#e1f6f1}button{font:inherit;padding:6px 12px}
+</style>
+<h1>頁面廣告測試</h1>
+<p>啟用廣告攔截後，應看不到橘色模擬廣告，且下方顯示廣告腳本未載入。關閉「攔截頁面廣告」並重新整理，應看到四個版位和腳本已載入的訊息。</p>
+<div class="ad-slot">橫幅廣告</div>
+<aside id="div-gpt-ad-demo">頁內廣告</aside>
+<div class="ad-leaderboard">清單內的廣告版位</div>
+<output id="network">廣告腳本未載入</output>
+<p class="address" id="reader">一般文章、地址與下載連結應正常顯示。</p>
+<button onclick="this.textContent='按鈕正常'">測試一般按鈕</button>
+<script src="/ads/demo.js"></script>
+<script>
+setTimeout(()=>{
+  const late=document.createElement('aside');
+  late.dataset.adSlot='late';
+  late.textContent='動態插入廣告';
+  document.body.append(late);
+},100);
+</script>
+</html>

@@ -1,0 +1,9 @@
+/* Match the click layer itself, never a host name or a changing element ID.
+   Styles also apply to late insertions and replacement nodes. */
+div[style*="--rdata:"][style*="fixed"][style*="2147483647"][style*="opacity: 0.01"]:has(> a[href][target="_blank" i]),
+html > iframe[id^="container-"][class^="container-"]:not([src]):not([srcdoc])[style*="fixed"][style*="2147483647"][style*="width: 100%"][style*="height: 100%"],
+[data-clearbrowse-click-layer="blocked"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

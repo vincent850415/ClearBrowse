@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<body>
+<div class="jwplayer">
+  <button id="control" onclick="this.textContent=Number(this.textContent)+1; show('close')">0</button>
+  <a id="newtab" href="/popup" target="_blank">new tab</a>
+  <button id="open" onclick="this.textContent=window.open('/popup')?'opened':'blocked'">open</button>
+  <form target="_blank" action="/popup"><button id="form">form</button></form>
+  <a id="same" href="#settings">settings</a>
+  <iframe id="normal" sandbox="allow-scripts allow-popups" srcdoc='<a href="/popup" target="_blank">link</a>'></iframe>
+</div>
+<script>
+function show(kind){
+  document.querySelector('#confirm, #close')?.remove();
+  document.getElementById('shield')?.remove();
+  const shield=document.createElement('div');
+  shield.id='shield';
+  shield.style.cssText='position:fixed;inset:0;z-index:2147463647!important;background:black;opacity:0.01;cursor:pointer';
+  shield.onclick=()=>window.open('/popup');
+  document.body.append(shield);
+  const ad=document.createElement('div');
+  ad.id=kind;
+  ad.style.cssText='position:fixed;inset:0;margin:auto;width:max-content;height:max-content;z-index:2147483647';
+  ad.innerHTML='<div><div class="notranslate"><iframe sandbox="allow-same-origin allow-scripts allow-modals allow-popups"></iframe></div></div>';
+  ad.querySelector('iframe').srcdoc='<a target="_blank" href="/popup">'+(kind==='confirm'?'OK':'X')+'</a>';
+  document.documentElement.append(ad);
+}
+show('confirm');
+</script>
+</body>
+</html>

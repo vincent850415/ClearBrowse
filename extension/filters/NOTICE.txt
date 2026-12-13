@@ -1,0 +1,12 @@
+easylist.json and easylist.css are modified extracts of EasyList.
+Source: The EasyList authors (https://easylist.to/)
+https://easylist.to/easylist/easylist.txt
+Version: 202612131344
+SHA-256: f23c23006eed0d4195e3979ac8d8154b2c56a04c36fa4ff54729c502d940248f
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+https://easylist.to/pages/licence.html
+ClearBrowse converted plain host rules to subresource blocks and selected generic IDs/classes to CSS.
+This subset omits advanced filters, site-specific exceptions and other unsupported syntax.
+Domains: 51158 (third-party only: 1586)
+Selectors: 9064

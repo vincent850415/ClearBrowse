@@ -1,0 +1,14 @@
+# Chromium generates these indexes when loading an unpacked extension.
+/extension/_metadata/
+
+# Local tooling and configuration
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.crx
+*.zip
+Thumbs.db
+.DS_Store

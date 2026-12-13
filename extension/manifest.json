@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "ClearBrowse 淨覽",
+  "version": "1.4.0",
+  "description": "攔截廣告請求、隱藏頁面廣告與全頁遮罩。可分別放行廣告和彈窗，或鎖定本站新分頁。",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "contentSettings",
+    "declarativeNetRequestWithHostAccess",
+    "storage",
+    "scripting",
+    "webNavigation"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "ads", "enabled": true, "path": "filters/easylist.json" },
+      { "id": "placements", "enabled": true, "path": "placements.json" }
+    ]
+  },
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "ClearBrowse 淨覽",
+    "default_icon": {
+      "16": "16.png",
+      "20": "20.png",
+      "24": "24.png",
+      "32": "32.png",
+      "40": "40.png",
+      "48": "48.png",
+      "64": "64.png"
+    },
+    "default_popup": "panel.html"
+  },
+  "icons": {
+    "16": "16.png",
+    "32": "32.png",
+    "48": "48.png",
+    "128": "128.png"
+  }
+}

@@ -1,0 +1,30 @@
+/* Scoped placement markers. CSS also covers late inserts and reused elements. */
+ins.adsbygoogle, .adsbygoogle, .google-auto-placed, .GoogleActiveView,
+[id^="div-gpt-ad"], [id^="google_ads_iframe_"], [id^="google_ads_frame"],
+[id^="taboola-"], .OUTBRAIN, .trc_related_container,
+[data-ad-slot], [data-ad-client^="ca-pub-"], [data-ad-unit], [data-ad-unit-id],
+[data-ad-format], [data-advertisement], [data-google-query-id], [data-ad-status],
+[data-testid="ad-slot" i], [data-testid="ad-container" i],
+[aria-label="advertisement" i], [aria-label="廣告"], [aria-label="广告"],
+div:is(.ad,.ads,#ad,#ads), .ad-container, #ad-container, .ads-container,
+.ad-banner, .banner-ad, .ad-placement, .ad-slot, .ad-wrapper, .ad-box,
+.advertisement, #advertisement, .advert, .adsbox, .native-ad, .sponsored-ad,
+iframe[title="advertisement" i], iframe[title="廣告"],
+iframe[src*=".doubleclick.net/" i], iframe[src*=".googlesyndication.com/" i],
+iframe[src*="/ads/" i], img[src*="/ad-banners/" i],
+ytd-ad-slot-renderer, ytd-display-ad-renderer, ytd-promoted-sparkles-web-renderer,
+ytd-in-feed-ad-layout-renderer, ytd-promoted-video-renderer, ytd-companion-slot-renderer,
+ytd-rich-item-renderer:has(ytd-ad-slot-renderer), .ytp-ad-overlay-container {
+  display: none !important;
+}
+
+/* The embedded player adds two independent layers. Hiding just the dialog
+   leaves the transparent click surface over the controls. Match structure,
+   never the translated copy, random class or the player's own close button. */
+#dz_video #player-wrap > .play-ad,
+html > div[style*="fixed"][style*="21474"]:has(.notranslate > iframe[srcdoc][sandbox~="allow-popups"]),
+body:has(video, .jwplayer) > div:empty[style*="fixed"][style*="21474"][style*="pointer"]:is([style*="opacity: 0.0"],[style*="opacity:0.0"]) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

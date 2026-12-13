@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 126" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="night" x2="1" y2=".3">
+      <stop stop-color="#0a203e"/><stop offset=".6" stop-color="#0e3552"/><stop offset="1" stop-color="#10536b"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#31ffe0" stop-opacity=".4"/><stop offset="1" stop-color="#1cd9d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="surf" x1="0" y1=".5" x2=".94" y2=".26">
+      <stop stop-color="#188ccf" stop-opacity=".05"/><stop offset=".56" stop-color="#0daed1" stop-opacity=".35"/><stop offset="1" stop-color="#42ffcb" stop-opacity=".72"/>
+    </linearGradient>
+    <path id="line" d="M-10 110C64 109 114 158 210 110S292 61 360 46"/>
+  </defs>
+  <path fill="url(#night)" d="M0 0h344v126H0z"/>
+  <ellipse cx="282" cy="60" rx="122" ry="112" fill="url(#aura)"/>
+  <path d="M85 130C235 110 233 14 360 42V130" fill="url(#surf)" opacity=".38"/>
+  <path d="M-10 110C64 109 114 158 210 110S292 61 360 46V164H-10Z" fill="url(#surf)"/>
+  <g stroke="url(#surf)" fill="none" stroke-width=".85">
+    <use href="#line"/><use href="#line" y="4"/><use href="#line" y="8"/>
+    <use href="#line" y="12"/><use href="#line" y="16"/><use href="#line" y="20"/>
+    <use href="#line" y="24"/><use href="#line" y="28"/><use href="#line" y="32"/>
+  </g>
+  <path d="M-20 93C127 82 205 178 360 85V132H-20Z" fill="url(#surf)" opacity=".48"/>
+  <path d="M100 139C190 47 260 181 360 64V150" fill="#092c57" opacity=".33"/>
+  <g fill="#9affee">
+    <circle cx="223" cy="22" r="1"/><circle cx="203" cy="69" r="1.25"/><circle cx="315" cy="99" r="1.3"/>
+  </g>
+</svg>
