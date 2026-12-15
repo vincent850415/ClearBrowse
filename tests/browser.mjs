@@ -27,6 +27,19 @@ const server=createServer((req,res)=>{
     return res.end(readFileSync(new URL('player-demo.html',import.meta.url)));
   }
   if(req.url==='/popup')return res.end('local popup');
+  if(req.url==='/catalog')return res.end(`<!doctype html>
+    <style>.items > article.item.krx-landscape-item {display:block !important}</style>
+    <section class="items">
+      <article class="item krx-landscape-item dp-ad-item" data-dp-ad="1"><a href="/?movies=1">廣告</a></article>
+      <article class="item krx-landscape-item"><a href="/?movies=1">一般連結</a></article>
+      <article class="item dp-ad-item" data-dp-ad="0">一般卡片</article>
+    </section>
+    <div class="krx-banners" data-banner-id="1"><template data-krx-device="mobile"></template>橫幅</div>
+    <div class="krx-banners" data-banner-id="2">公告</div>
+    <ul><li class="menu-item"><a href="https://go.mayzaent.com/smartpop/demo">推廣</a></li>
+        <li class="menu-item"><a href="/genre/korea/">分類</a></li></ul>
+    <a class="wp-bottom-menu-item" href="https://go.mayzaent.com/smartpop/demo">推廣</a>
+    <a class="wp-bottom-menu-item" href="https://go.mayzaent.com/help">說明</a>`);
   if(req.url==='/frame')return res.end('<div class="ad-slot">test</div><p>frame</p>');
   if(req.url==='/layers')return res.end(readFileSync(new URL('layer-demo.html',import.meta.url)));
   res.end(html+'<script src="/app.js"></script><script src="http://cdn.adnxs.com:'+server.address().port+
@@ -71,6 +84,31 @@ try {
   assert(!await matches('https://evsishere.xyz/embed','main_frame','https://supjav.com'));
   assert(!await matches('https://lk1.supremejav.com/supjav.php','sub_frame'));
   assert(!await matches('https://lk1.supremejav.com/supjav.php','sub_frame','https://supjav.com'));
+  const catalog='https://krx18.com';
+  const rotating='https://0123456789.abcde12345.com/0123456789abcdef0123456789abcdef.js';
+  for(const url of [rotating,'https://oc.trifledloto.com/demo/161496']){
+    assert(await matches(url,'script',catalog));
+    assert(!await matches(url,'script'));
+    assert(!await matches(url,'main_frame',catalog));
+    assert(!await matches(url,'xmlhttprequest',catalog));
+  }
+  assert(!await matches(rotating.replace('0123456789.', 'static.'),'script',catalog));
+  assert(!await matches(rotating.replace(/\/\w+\.js$/, '/app.js'),'script',catalog));
+  assert(!await matches(catalog+'/?movies=1','main_frame',catalog));
+  async function checkCatalog(blocked){
+    await page.goto(origin('news.test')+'/catalog');
+    const ads=page.locator('[data-dp-ad="1"]');
+    await ads.evaluate(card=>card.after(card.cloneNode(true)));
+    assert.equal(await ads.count(),2);
+    assert.equal(await page.locator('[data-dp-ad="1"]:visible').count(),blocked?0:2);
+    for(const selector of ['[data-banner-id="1"]','li:first-child','a.wp-bottom-menu-item:first-of-type']){
+      assert.equal(await page.locator(selector).isVisible(),!blocked,selector);
+    }
+    for(const text of ['一般卡片','公告','分類','說明'])assert(await page.getByText(text).isVisible());
+    await page.getByText('一般連結').click();
+    assert.equal(page.url(),origin('news.test')+'/?movies=1');
+  }
+  await checkCatalog(true);
   async function check(blocked,host='news.test'){
     hits.length=0;
     await page.goto(origin(host));
@@ -129,6 +167,7 @@ try {
   assert(await panel.locator('#reload').isVisible());
   assert.equal(await panel.locator('#siteAds').getAttribute('aria-checked'),'false');
   await fitsPopup();
+  await checkCatalog(false);
   await check(false);
   assert(await page.evaluate(()=>window.open('about:blank')===null));
   await check(true,'sub.news.test');

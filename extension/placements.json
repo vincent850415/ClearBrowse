@@ -32,5 +32,23 @@
       "requestDomains": ["ultrasrvio.com"],
       "resourceTypes": ["script", "sub_frame", "xmlhttprequest"]
     }
+  },
+  {
+    "id": 5,
+    "action": { "type": "block" },
+    "condition": {
+      "initiatorDomains": ["krx18.com"],
+      "requestDomains": ["oc.trifledloto.com"],
+      "resourceTypes": ["script"]
+    }
+  },
+  {
+    "id": 6,
+    "action": { "type": "block" },
+    "condition": {
+      "initiatorDomains": ["krx18.com"],
+      "regexFilter": "^https://[0-9a-f]{10}\\.[0-9a-f]{10}\\.com/[0-9a-f]{10,}\\.js([?#]|$)",
+      "resourceTypes": ["script"]
+    }
   }
 ]

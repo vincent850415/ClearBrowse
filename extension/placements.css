@@ -18,6 +18,17 @@ ytd-rich-item-renderer:has(ytd-ad-slot-renderer), .ytp-ad-overlay-container {
   display: none !important;
 }
 
+/* DooPlay restores deleted cards. Hide both server and cloned placements.
+   Layered !important takes precedence over the site's unlayered grid rules. */
+@layer clearbrowse-placements {
+  article.item.dp-ad-item[data-dp-ad="1"],
+  .krx-banners[data-banner-id]:has(> template[data-krx-device]),
+  li.menu-item:has(> a:only-child[href^="https://go.mayzaent.com/smartpop/"]),
+  a.wp-bottom-menu-item[href^="https://go.mayzaent.com/smartpop/"] {
+    display: none !important;
+  }
+}
+
 /* The embedded player adds two independent layers. Hiding just the dialog
    leaves the transparent click surface over the controls. Match structure,
    never the translated copy, random class or the player's own close button. */
